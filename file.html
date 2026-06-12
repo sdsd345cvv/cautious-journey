@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📥 Instagram Reels Downloader - Wiki</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0d1117;
+            color: #c9d1d9;
+            line-height: 1.7;
+        }
+
+        /* ─── Header ─── */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 1.2em;
+            color: rgba(255,255,255,0.9);
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ─── Navigation ─── */
+        nav {
+            background: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        nav a {
+            color: #58a6ff;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 0.95em;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #79c0ff;
+            text-decoration: underline;
+        }
+
+        /* ─── Main Content ─── */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* ─── Section ─── */
+        section {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 35px;
+            margin-bottom: 30px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        section h2 {
+            font-size: 1.8em;
+            color: #58a6ff;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #21262d;
+        }
+
+        section h3 {
+            font-size: 1.3em;
+            color: #79c0ff;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+
+        section h4 {
+            font-size: 1.1em;
+            color: #d2a8ff;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* ─── Paragraphs ─── */
+        p {
+            margin-bottom: 15px;
+            color: #c9d1d9;
+        }
+
+        /* ─── Code Blocks ─── */
+        .code-block {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-block code {
+            color: #e6edf3;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .code-block .comment {
+            color: #8b949e;
+        }
+
+        .code-block .command {
+            color: #79c0ff;
+        }
+
+        .code-block .string {
+            color: #a5d6ff;
+        }
+
+        .code-block .keyword {
+            color: #ff7b72;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #21262d;
+            color: #c9d1d9;
+            border: 1px solid #30363d;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #30363d;
+            color: #fff;
+        }
+
+        .copy-btn.copied {
+            background: #238636;
+            color: #fff;
+            border-color: #238636;
+        }
+
+        /* ─── Inline Code ─── */
+        code {
+            background: #21262d;
+            color: #e6edf3;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        /* ─── Tables ─── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead th {
+            background: #21262d;
+            color: #58a6ff;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        tbody td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #21262d;
+            color: #c9d1d9;
+        }
+
+        tbody tr:hover {
+            background: rgba(56, 139, 253, 0.05);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ─── Lists ─── */
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #c9d1d9;
+        }
+
+        /* ─── Step Cards ─── */
+        .step {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #667eea;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+
+        .step h4 {
+            margin-top: 5px;
+            color: #79c0ff;
+        }
+
+        .step p {
+            margin-top: 8px;
+            color: #8b949e;
+            font-size: 0.95em;
+        }
+
+        /* ─── Alert Boxes ─── */
+        .alert {
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: rgba(56, 139, 253, 0.1);
+            border-color: #58a6ff;
+            color: #79c0ff;
+        }
+
+        .alert-warning {
+            background: rgba(210, 153, 34, 0.1);
+            border-color: #d29922;
+            color: #e3b341;
+        }
+
+        .alert-danger {
+            background: rgba(248, 81, 73, 0.1);
+            border-color: #f85149;
+            color: #f85149;
+        }
+
+        .alert-success {
+            background: rgba(63, 185, 80, 0.1);
+            border-color: #3fb950;
+            color: #3fb950;
+        }
+
+        .alert strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* ─── Feature Cards ─── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            border-color: #58a6ff;
+        }
+
+        .feature-card .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .feature-card h4 {
+            color: #58a6ff;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: #8b949e;
+            font-size: 0.9em;
+            margin-bottom: 0;
+        }
+
+        /* ─── Quality Cards ─── */
+        .quality-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .quality-card {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .quality-card:hover {
+            transform: scale(1.03);
+        }
+
+        .quality-card .emoji {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .quality-card h4 {
+            color: #58a6ff;
+            margin-bottom: 5px;
+        }
+
+        .quality-card .resolution {
+            color: #8b949e;
+            font-size: 0.9em;
+        }
+
+        .quality-card .size {
+            color: #3fb950;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+
+        /* ─── File Tree ─── */
+        .file-tree {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        .file-tree .folder {
+            color: #58a6ff;
+        }
+
+        .file-tree .file {
+            color: #c9d1d9;
+        }
+
+        .file-tree .video {
+            color: #3fb950;
+        }
+
+        .file-tree .zip {
+            color: #d2a8ff;
+        }
+
+        .file-tree .comment {
+            color: #8b949e;
+        }
+
+        /* ─── Flow Diagram ─── */
+        .flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 20px;
+            background: #0d1117;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+        }
+
+        .flow-step {
+            background: #21262d;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            color: #c9d1d9;
+        }
+
+        .flow-arrow {
+            color: #58a6ff;
+            font-size: 1.2em;
+        }
+
+        .flow-step.success {
+            background: rgba(63, 185, 80, 0.2);
+            color: #3fb950;
+            border: 1px solid #3fb950;
+        }
+
+        .flow-step.fail {
+            background: rgba(248, 81, 73, 0.2);
+            color: #f85149;
+            border: 1px solid #f85149;
+        }
+
+        .flow-step.wait {
+            background: rgba(210, 153, 34, 0.2);
+            color: #e3b341;
+            border: 1px solid #e3b341;
+        }
+
+        /* ─── Problem Cards ─── */
+        .problem-card {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .problem-card .problem-title {
+            color: #f85149;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .problem-card .cause {
+            color: #e3b341;
+            margin-bottom: 10px;
+        }
+
+        .problem-card .solution {
+            color: #3fb950;
+        }
+
+        /* ─── Stats ─── */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat .number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #58a6ff;
+        }
+
+        .stat .label {
+            color: #8b949e;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        /* ─── TOC ─── */
+        .toc {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .toc h3 {
+            color: #58a6ff;
+            margin-bottom: 15px;
+        }
+
+        .toc ol {
+            padding-left: 20px;
+        }
+
+        .toc li {
+            margin-bottom: 10px;
+        }
+
+        .toc a {
+            color: #58a6ff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .toc a:hover {
+            color: #79c0ff;
+            text-decoration: underline;
+        }
+
+        /* ─── Footer ─── */
+        footer {
+            background: #161b22;
+            border-top: 1px solid #30363d;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            color: #8b949e;
+        }
+
+        footer a {
+            color: #58a6ff;
+            text-decoration: none;
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .features-grid,
+            .quality-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ─── Scrollbar ─── */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0d1117;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #30363d;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #484f58;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  HEADER                                                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<header>
+    <h1>📥 Instagram Reels Downloader</h1>
+    <p>একটি powerful Python tool যা Instagram থেকে যেকোনো profile এর সব Reels/Videos download করে — আপনার পছন্দের quality তে, আপনার পছন্দের সংখ্যায়।</p>
+    <br>
+    <span class="badge">📌 Version 3.0</span>
+    <span class="badge">📅 2026-06-09</span>
+    <span class="badge">👤 Author: nolihaha</span>
+    <span class="badge">📜 MIT License</span>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  NAVIGATION                                                 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<nav>
+    <a href="#requirements">🔧 Requirements</a>
+    <a href="#installation">📥 Installation</a>
+    <a href="#cookies">🍪 Cookies</a>
+    <a href="#tor">🧅 Tor Proxy</a>
+    <a href="#config">⚙️ Config</a>
+    <a href="#run">🚀 Run</a>
+    <a href="#quality">📺 Quality</a>
+    <a href="#output">📁 Output</a>
+    <a href="#features">✨ Features</a>
+    <a href="#troubleshoot">❓ Troubleshoot</a>
+    <a href="#commands">📝 Commands</a>
+    <a href="#security">🔒 Security</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  MAIN CONTENT                                               -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<div class="container">
+
+    <!-- ─── Table of Contents ─── -->
+    <section id="toc">
+        <h2>📋 সূচীপত্র (Table of Contents)</h2>
+        <div class="toc">
+            <ol>
+                <li><a href="#requirements">🔧 প্রয়োজনীয়তা (Requirements)</a></li>
+                <li><a href="#installation">📥 Installation Guide</a></li>
+                <li><a href="#cookies">🍪 Cookies Setup</a></li>
+                <li><a href="#tor">🧅 Tor Proxy Setup</a></li>
+                <li><a href="#config">⚙️ Configuration</a></li>
+                <li><a href="#run">🚀 How to Run</a></li>
+                <li><a href="#quality">📺 Quality Selection</a></li>
+                <li><a href="#output">📁 Output Structure</a></li>
+                <li><a href="#features">🔧 Features</a></li>
+                <li><a href="#troubleshoot">❓ Troubleshooting</a></li>
+                <li><a href="#commands">📝 Command Reference</a></li>
+                <li><a href="#security">🔒 Security Notes</a></li>
+                <li><a href="#download-local">📥 Download to Local</a></li>
+                <li><a href="#quickstart">🎯 Quick Start</a></li>
+                <li><a href="#changelog">📝 Changelog</a></li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ─── Requirements ─── -->
+    <section id="requirements">
+        <h2>🔧 প্রয়োজনীয়তা (Requirements)</h2>
+        <p>এই tool ব্যবহার করার জন্য যা যা লাগবে:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Software</th>
+                    <th>Version</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>🐍 Python</td>
+                    <td>3.8+</td>
+                    <td>Script execution</td>
+                </tr>
+                <tr>
+                    <td>📦 pip</td>
+                    <td>Latest</td>
+                    <td>Package installation</td>
+                </tr>
+                <tr>
+                    <td>🧅 Tor</td>
+                    <td>Latest</td>
+                    <td>Proxy (for cloud servers)</td>
+                </tr>
+                <tr>
+                    <td>🌐 Browser</td>
+                    <td>Chrome/Firefox</td>
+                    <td>Cookie export</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ─── Installation ─── -->
+    <section id="installation">
+        <h2>📥 Installation Guide</h2>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <h4>Python Install Check করো</h4>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <code>python --version</code>
+            </div>
+            <p>এই command দিলে Python version দেখাবে। যেমন: <code>Python 3.12.1</code>। যদি Python না থাকে, <a href="https://python.org" style="color:#58a6ff;">python.org</a> থেকে install করো।</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <h4>Required Packages Install করো</h4>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <code>pip install requests</code>
+            </div>
+            <p>এই command দিলে <code>requests</code> library install হবে যা HTTP requests পাঠাতে ব্যবহৃত হয়।</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <h4>Script ফাইল বানাও</h4>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <code>nano ig_reels_downloader.py</code>
+            </div>
+            <p>এই command দিলে nano text editor খুলবে। সেখানে পুরো script paste করো তারপর <code>Ctrl+X</code> → <code>Y</code> → <code>Enter</code> দিয়ে save করো।</p>
+        </div>
+    </section>
+
+    <!-- ─── Cookies Setup ─── -->
+    <section id="cookies">
+        <h2>🍪 Cookies Setup</h2>
+        <p>Instagram এ login না করে reels download করা যায় না। তাই browser cookies দরকার।</p>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <h4>Browser এ Instagram Login করো</h4>
+            <ol>
+                <li>Chrome/Firefox browser খোলো</li>
+                <li><code>https://www.instagram.com</code> যাও</li>
+                <li>তোমার username ও password দিয়ে login করো</li>
+                <li>Login successful হওয়া verify করো</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <h4>Cookie Export Extension Install করো</h4>
+            <p><strong>Chrome এ:</strong></p>
+            <ol>
+                <li>Chrome Web Store যাও</li>
+                <li>Search করো: <code>Get cookies.txt LOCALLY</code></li>
+                <li><code>Add to Chrome</code> click করো</li>
+            </ol>
+            <p><strong>Firefox এ:</strong></p>
+            <ol>
+                <li>Firefox Add-ons যাও</li>
+                <li>Search করো: <code>cookies.txt</code></li>
+                <li><code>Add to Firefox</code> click করো</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <h4>Cookies Export করো</h4>
+            <ol>
+                <li>Instagram এ logged in থাকতে হবে</li>
+                <li>Browser toolbar এ extension icon click করো</li>
+                <li><code>Export</code> button click করো</li>
+                <li><code>cookies.txt</code> নামে file download হবে</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <div class="step-number">4</div>
+            <h4>Codespace এ Upload করো</h4>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <code>nano cookies.txt</code>
+            </div>
+            <p>Browser থেকে cookies.txt file এর content copy করে paste করো। তারপর <code>Ctrl+X</code> → <code>Y</code> → <code>Enter</code> দিয়ে save করো।</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">5</div>
+            <h4>Verify করো</h4>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <code>head -5 cookies.txt</code>
+            </div>
+            <p><strong>Expected Output:</strong></p>
+            <div class="code-block">
+                <code>
+<span class="comment"># Netscape HTTP Cookie File</span><br>
+<span class="comment"># https://curl.haxx.se/rfc/cookie_spec.html</span><br>
+.instagram.com  TRUE  /  TRUE  1796450314  <span class="string">sessionid</span>  23617495526%3AvMa8HN...
+                </code>
+            </div>
+            <div class="alert alert-warning">
+                <strong>⚠️ গুরুত্বপূর্ণ:</strong>
+                <code>sessionid</code> cookie থাকতে হবে। না থাকলে cookies আবার export করো।
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Tor Setup ─── -->
+    <section id="tor">
+        <h2>🧅 Tor Proxy Setup</h2>
+        <p>GitHub Codespace বা যেকোনো cloud server এ Instagram block করে। Tor proxy এই problem solve করে।</p>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <h4>Tor Install করো</h4>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <code>sudo apt-get update && sudo apt-get install -y tor</code>
+            </div>
+            <p>এই command দিলে system update হবে এবং Tor install হবে। <code>sudo</code> মানে admin permission, <code>apt-get</code> মানে package manager, <code>-y</code> মানে automatically "yes" confirm করবে।</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <h4>Tor Start করো</h4>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <code>sudo tor &amp;</code>
+            </div>
+            <p>এই command দিলে Tor background এ start হবে। <code>&amp;</code> মানে process background এ run হবে এবং terminal free থাকবে।</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <h4>Tor Connect হওয়ার জন্য Wait করো</h4>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <code>sleep 30</code>
+            </div>
+            <p>এই command দিলে 30 second wait করবে। Tor connect হতে সময় লাগে।</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">4</div>
+            <h4>Tor Running কিনা Check করো</h4>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <code>curl --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip</code>
+            </div>
+            <p><strong>Expected Output:</strong></p>
+            <div class="code-block">
+                <code>{"<span class="keyword">IsTor</span>":<span class="keyword">true</span>,"<span class="keyword">IP</span>":"<span class="string">185.220.101.34</span>"}</code>
+            </div>
+            <div class="alert alert-success">
+                <strong>✅ Success:</strong>
+                <code>"IsTor": true</code> মানে Tor সফলভাবে connect হয়েছে।
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Configuration ─── -->
+    <section id="config">
+        <h2>⚙️ Configuration</h2>
+        <p>Script এর শুরুতে CONFIG section আছে। সেখানে তোমার তথ্য বসাও:</p>
+
+        <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+            <code>
+<span class="comment"># ═══════════════ CONFIG ═══════════════</span><br><br>
+<span class="keyword">TARGET_PROFILE</span>  = <span class="string">"jan16.__"</span><br>
+<span class="keyword">COOKIES_FILE</span>    = <span class="string">"cookies.txt"</span><br>
+<span class="keyword">USE_TOR</span>         = <span class="keyword">True</span><br>
+<span class="keyword">TOR_PROXY</span>       = <span class="string">"socks5h://127.0.0.1:9050"</span><br>
+<span class="keyword">DOWNLOAD_DIR</span>    = <span class="string">"downloads"</span><br>
+<span class="keyword">MAX_FILENAME</span>    = <span class="command">50</span><br>
+<span class="keyword">MAX_RETRIES</span>     = <span class="command">3</span><br>
+<span class="keyword">RETRY_DELAY</span>     = <span class="command">5</span><br><br>
+<span class="comment"># ═══════════════════════════════════════</span>
+            </code>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Option</th>
+                    <th>বাংলা ব্যাখ্যা</th>
+                    <th>Default</th>
+                    <th>পরিবর্তন করো যদি</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>TARGET_PROFILE</code></td>
+                    <td>যার reels download করবে তার username</td>
+                    <td>jan16.__</td>
+                    <td>অন্য কার reels চাইলে</td>
+                </tr>
+                <tr>
+                    <td><code>COOKIES_FILE</code></td>
+                    <td>Cookies ফাইলের নাম</td>
+                    <td>cookies.txt</td>
+                    <td>অন্য নাম দিলে</td>
+                </tr>
+                <tr>
+                    <td><code>USE_TOR</code></td>
+                    <td>Tor proxy ব্যবহার করবে?</td>
+                    <td>True</td>
+                    <td>Local PC তে False রাখো</td>
+                </tr>
+                <tr>
+                    <td><code>TOR_PROXY</code></td>
+                    <td>Tor proxy address</td>
+                    <td>socks5h://127.0.0.1:9050</td>
+                    <td>সাধারণত পরিবর্তন লাগবে না</td>
+                </tr>
+                <tr>
+                    <td><code>DOWNLOAD_DIR</code></td>
+                    <td>Download folder name</td>
+                    <td>downloads</td>
+                    <td>অন্য folder চাইলে</td>
+                </tr>
+                <tr>
+                    <td><code>MAX_FILENAME</code></td>
+                    <td>Filename এর সর্বোচ্চ অক্ষর</td>
+                    <td>50</td>
+                    <td>কম/বেশি চাইলে</td>
+                </tr>
+                <tr>
+                    <td><code>MAX_RETRIES</code></td>
+                    <td>প্রতিটি video কতবার retry করবে</td>
+                    <td>3</td>
+                    <td>বেশি retry চাইলে</td>
+                </tr>
+                <tr>
+                    <td><code>RETRY_DELAY</code></td>
+                    <td>Retry এর মধ্যে কত second অপেক্ষা</td>
+                    <td>5</td>
+                    <td>দ্রুত retry চাইলে কমাও</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ─── How to Run ─── -->
+    <section id="run">
+        <h2>🚀 How to Run</h2>
+        <p>সম্পূর্ণ প্রক্রিয়া ধাপে ধাপে:</p>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <h4>Tor Start করো (Codespace এ দরকার)</h4>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <code>sudo tor &amp;<br>sleep 30</code>
+            </div>
+            <p>এই command দিলে Tor proxy start হবে এবং 30 second wait করবে connect হওয়ার জন্য।</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <h4>Tor Running কিনা Check করো</h4>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <code>curl --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip</code>
+            </div>
+            <p>এই command দিলে Tor এর IP address দেখাবে। <code>"IsTor": true</code> আসলে Tor ready।</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <h4>Script Run করো</h4>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <code>python ig_reels_downloader.py</code>
+            </div>
+            <p>এই command দিলে script run হবে এবং interactive ভাবে জিজ্ঞেস করবে:</p>
+            <ol>
+                <li><strong>Target username</strong> — কার reels download করবে?</li>
+                <li><strong>How many reels</strong> — কতগুলো download করবে?</li>
+                <li><strong>Quality</strong> — কোন quality তে download করবে?</li>
+            </ol>
+        </div>
+
+        <h3>Script Run করলে যা হবে:</h3>
+        <div class="flow">
+            <div class="flow-step">🍪 Cookies Load</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">🧅 Tor Connect</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">🔑 CSRF Token</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">👤 Profile Lookup</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">🎬 Fetch Reels</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">📺 Quality Select</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step success">⬇️ Download</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step success">📦 Zip</div>
+        </div>
+    </section>
+
+    <!-- ─── Quality Selection ─── -->
+    <section id="quality">
+        <h2>📺 Quality Selection</h2>
+        <p>Script run করলে quality options দেখাবে:</p>
+
+        <div class="quality-grid">
+            <div class="quality-card">
+                <div class="emoji">🏆</div>
+                <h4>0 — Best Quality</h4>
+                <div class="resolution">Original Upload</div>
+                <div class="size">সবচেয়ে বড় file</div>
+            </div>
+            <div class="quality-card">
+                <div class="emoji">🟢</div>
+                <h4>1 — 1080p</h4>
+                <div class="resolution">1080x1920 (Full HD)</div>
+                <div class="size">বড় file</div>
+            </div>
+            <div class="quality-card">
+                <div class="emoji">🟡</div>
+                <h4>2 — 720p</h4>
+                <div class="resolution">720x1280 (HD Ready)</div>
+                <div class="size">মাঝারি file</div>
+            </div>
+            <div class="quality-card">
+                <div class="emoji">🟠</div>
+                <h4>3 — 480p</h4>
+                <div class="resolution">480x854 (Standard)</div>
+                <div class="size">ছোট file</div>
+            </div>
+        </div>
+
+        <div class="alert alert-info">
+            <strong>💡 Tip:</strong>
+            Storage limited হলে <code>720p</code> বা <code>480p</code> select করো। Full quality চাইলে <code>0</code> select করো।
+        </div>
+    </section>
+
+    <!-- ─── Output Structure ─── -->
+    <section id="output">
+        <h2>📁 Output Structure</h2>
+        <p>Download হওয়ার পর এরকম folder structure তৈরি হবে:</p>
+
+        <div class="file-tree">
+            <span class="folder">legendary-octo-parakeet/</span><br>
+            ├── <span class="file">📄 ig_reels_downloader.py</span> <span class="comment">← Main script</span><br>
+            ├── <span class="file">🔐 cookies.txt</span> <span class="comment">← Browser cookies (sensitive!)</span><br>
+            └── <span class="folder">📁 downloads/</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;├── <span class="folder">📁 jan16.___reels/</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span class="video">🎬 001_sunset_at_beach.mp4</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span class="video">🎬 002_dance_challenge.mp4</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span class="video">🎬 003_reel_3154678921.mp4</span> <span class="comment">← long caption = post ID</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── <span class="video">🎬 ...</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;└── <span class="zip">📦 jan16.___reels.zip</span> <span class="comment">← download this!</span>
+        </div>
+
+        <h3>Filename Rules:</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Caption Status</th>
+                    <th>Example Filename</th>
+                    <th>ব্যাখ্যা</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>✅ Normal caption</td>
+                    <td><code>001_sunset_at_beach.mp4</code></td>
+                    <td>Caption থেকে safe name</td>
+                </tr>
+                <tr>
+                    <td>✂️ Long caption</td>
+                    <td><code>002_my_super_long_caption_that.mp4</code></td>
+                    <td>50 অক্ষরে limit</td>
+                </tr>
+                <tr>
+                    <td>❌ Empty caption</td>
+                    <td><code>003_reel_3154678921.mp4</code></td>
+                    <td>Post ID fallback</td>
+                </tr>
+                <tr>
+                    <td>🔧 Special chars</td>
+                    <td><code>004_no_special_chars.mp4</code></td>
+                    <td>Special chars remove</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ─── Features ─── -->
+    <section id="features">
+        <h2>🔧 Features</h2>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon">🎬</div>
+                <h4>Reels Download</h4>
+                <p>Instagram reels download করে</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📺</div>
+                <h4>Quality Select</h4>
+                <p>1080p/720p/480p/Best বেছে নিন</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📊</div>
+                <h4>Custom Count</h4>
+                <p>নির্দিষ্ট সংখ্যক video download করো</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📝</div>
+                <h4>Caption Filenames</h4>
+                <p>Video caption filename হিসেবে</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🔄</div>
+                <h4>Auto Retry</h4>
+                <p>Fail হলে 3 বার retry করে</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📦</div>
+                <h4>Auto Zip</h4>
+                <p>Download শেষে auto zip তৈরি</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🧅</div>
+                <h4>Tor Proxy</h4>
+                <p>Cloud server এ কাজ করে</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🎯</div>
+                <h4>Zero Skip</h4>
+                <p>কোনো video skip হয় না</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📊</div>
+                <h4>Progress Bar</h4>
+                <p>Real-time download progress</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📋</div>
+                <h4>Summary</h4>
+                <p>Download শেষে detailed summary</p>
+            </div>
+        </div>
+
+        <h3>🔄 How Retry System Works:</h3>
+        <div class="flow">
+            <div class="flow-step fail">Attempt 1 → Fail</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step wait">Wait 5s</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step fail">Attempt 2 → Fail</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step wait">Wait 10s + New IP</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step success">Attempt 3 → Success ✅</div>
+        </div>
+        <p>প্রতিটি video কমপক্ষে 3 বার attempt করবে। Tor new IP refresh করবে connection error হলে। তাই কোনো video skip হবে না।</p>
+    </section>
+
+    <!-- ─── Troubleshooting ─── -->
+    <section id="troubleshoot">
+        <h2>❓ Troubleshooting</h2>
+
+        <div class="problem-card">
+            <div class="problem-title">❌ Problem 1: "sessionid cookie not found"</div>
+            <div class="cause">📌 সমস্যা: Cookies file এ sessionid নেই</div>
+            <div class="solution">
+                <strong>✅ সমাধান:</strong>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                    <code>grep sessionid cookies.txt</code>
+                </div>
+                <p>এই command দিলে sessionid খুঁজবে cookies file এ। যদি কিছু না আসে, তাহলে browser থেকে আবার cookies export করো।</p>
+            </div>
+        </div>
+
+        <div class="problem-card">
+            <div class="problem-title">❌ Problem 2: "403 Forbidden" বা "CSRF Error"</div>
+            <div class="cause">📌 সমস্যা: Instagram block করেছে</div>
+            <div class="solution">
+                <strong>✅ সমাধান:</strong>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                    <code>sudo killall tor<br>sudo tor &amp;<br>sleep 30<br>python ig_reels_downloader.py</code>
+                </div>
+                <p>Tor restart করো (new IP পাবে)। <code>killall tor</code> দিলে Tor বন্ধ হবে। আবার <code>sudo tor &amp;</code> দিলে নতুন IP দিয়ে start হবে।</p>
+            </div>
+        </div>
+
+        <div class="problem-card">
+            <div class="problem-title">❌ Problem 3: "No reels found"</div>
+            <div class="cause">📌 সমস্যা: Profile এ reels নেই বা account private</div>
+            <div class="solution">
+                <strong>✅ সমাধান:</strong>
+                <ol>
+                    <li>Profile URL browser এ খোলো check করো</li>
+                    <li>Account private হলে, cookies account দিয়ে follow করতে হবে</li>
+                    <li>Cookies expired হলে, আবার export করো</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="problem-card">
+            <div class="problem-title">❌ Problem 4: "File too small" error</div>
+            <div class="cause">📌 সমস্যা: Video file খুব ছোট (error page download হয়েছে)</div>
+            <div class="solution">
+                <strong>✅ সমাধান:</strong>
+                <p>Script এ automatically handle হয়। Retry system আবার download করবে।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Command Reference ─── -->
+    <section id="commands">
+        <h2>📝 Command Reference</h2>
+
+        <h3>🔧 Setup Commands</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Command</th>
+                    <th>ব্যাখ্যা</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>python --version</code></td>
+                    <td>Python install আছে কিনা check করে</td>
+                </tr>
+                <tr>
+                    <td><code>pip install requests</code></td>
+                    <td>requests library install করে</td>
+                </tr>
+                <tr>
+                    <td><code>sudo apt-get update &amp;&amp; sudo apt-get install -y tor</code></td>
+                    <td>System update করে এবং Tor proxy install করে</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>🧅 Tor Commands</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Command</th>
+                    <th>ব্যাখ্যা</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>sudo tor &amp;</code></td>
+                    <td>Tor proxy background এ start করে</td>
+                </tr>
+                <tr>
+                    <td><code>curl --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip</code></td>
+                    <td>Tor এর মাধ্যমে IP check করে</td>
+                </tr>
+                <tr>
+                    <td><code>sudo killall tor &amp;&amp; sudo tor &amp;</code></td>
+                    <td>Tor restart করে (new IP)</td>
+                </tr>
+                <tr>
+                    <td><code>sleep 30</code></td>
+                    <td>30 second wait করে</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>🍪 Cookie Commands</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Command</th>
+                    <th>ব্যাখ্যা</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>head -5 cookies.txt</code></td>
+                    <td>Cookies file এর প্রথম 5 line দেখায়</td>
+                </tr>
+                <tr>
+                    <td><code>grep sessionid cookies.txt</code></td>
+                    <td>sessionid আছে কিনা check করে</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>🚀 Run Commands</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Command</th>
+                    <th>ব্যাখ্যা</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>python ig_reels_downloader.py</code></td>
+                    <td>Main script run করে</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>📁 File Commands</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Command</th>
+                    <th>ব্যাখ্যা</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>ls -lh downloads/jan16.___reels/</code></td>
+                    <td>Download হওয়া files এর list দেখায় size সহ</td>
+                </tr>
+                <tr>
+                    <td><code>ls -lh downloads/jan16.___reels.zip</code></td>
+                    <td>Zip file এর size দেখায়</td>
+                </tr>
+                <tr>
+                    <td><code>ls downloads/jan16.___reels/*.mp4 | wc -l</code></td>
+                    <td>কতগুলো mp4 file download হয়েছে count করে</td>
+                </tr>
+                <tr>
+                    <td><code>du -sh downloads/jan16.___reels/</code></td>
+                    <td>পুরো folder এর total size দেখায়</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>📦 Zip & Cleanup Commands</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Command</th>
+                    <th>ব্যাখ্যা</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>cd downloads &amp;&amp; zip -r jan16.___reels.zip jan16.___reels/</code></td>
+                    <td>Manually zip করে</td>
+                </tr>
+                <tr>
+                    <td><code>rm -rf downloads/jan16.___reels/</code></td>
+                    <td>Downloaded reels delete করে (zip থাকবে)</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ─── Download to Local ─── -->
+    <section id="download-local">
+        <h2>📥 Download ZIP to Local Machine</h2>
+        <p>Codespace থেকে local machine এ zip file download করার উপায়:</p>
+
+        <h3>পদ্ধতি 1: File Explorer (সবচেয়ে সহজ) ⭐</h3>
+        <ol>
+            <li>Codespace এ LEFT sidebar এ File Explorer খোলো</li>
+            <li><code>downloads</code> folder খোলো</li>
+            <li><code>jan16.___reels.zip</code> file এ Right Click করো</li>
+            <li><code>Download</code> select করো</li>
+            <li>✅ Local machine এ download হবে!</li>
+        </ol>
+
+        <h3>পদ্ধতি 2: Port Forwarding</h3>
+        <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+            <code>cd downloads &amp;&amp; python -m http.server 8080</code>
+        </div>
+        <ol>
+            <li>Bottom panel এ <code>PORTS</code> tab click করো</li>
+            <li>Port 8080 এর URL এ click করো</li>
+            <li>Browser এ খুলবে</li>
+            <li><code>jan16.___reels.zip</code> click করে download করো</li>
+        </ol>
+    </section>
+
+    <!-- ─── Security ─── -->
+    <section id="security">
+        <h2>🔒 Security Notes</h2>
+
+        <div class="alert alert-danger">
+            <strong>⚠️ গুরুত্বপূর্ণ সতর্কতা:</strong>
+            <ul>
+                <li><code>cookies.txt</code> file কারো সাথে share করো না! এতে তোমার Instagram login session আছে।</li>
+                <li>Instagram password কখনো public place এ share করো না!</li>
+                <li>Download করা content শুধু personal use এর জন্য।</li>
+                <li>Codespace session expire হলে cookies invalid হয়ে যাবে। তখন আবার export করো।</li>
+                <li>Tor proxy শুধু cloud server এ দরকার। Local PC তে <code>USE_TOR = False</code> রাখো।</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ─── Quick Start ─── -->
+    <section id="quickstart">
+        <h2>🎯 Quick Start (Summary)</h2>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <h4>One-line setup</h4>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <code>pip install requests &amp;&amp; sudo apt-get install -y tor &amp;&amp; sudo tor &amp; sleep 30</code>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <h4>Verify Tor</h4>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <code>curl --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip</code>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <h4>Run</h4>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <code>python ig_reels_downloader.py</code>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">4</div>
+            <h4>Check results</h4>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <code>ls -lh downloads/jan16.___reels.zip</code>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Changelog ─── -->
+    <section id="changelog">
+        <h2>📝 Changelog</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Version</th>
+                    <th>Date</th>
+                    <th>Changes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>v3.0</code></td>
+                    <td>2026-06-09</td>
+                    <td>Short filenames, retry system, zero skip, Tor circuit refresh</td>
+                </tr>
+                <tr>
+                    <td><code>v2.0</code></td>
+                    <td>2026-06-09</td>
+                    <td>Quality selection, custom count, beautiful UI</td>
+                </tr>
+                <tr>
+                    <td><code>v1.0</code></td>
+                    <td>2026-06-09</td>
+                    <td>Initial release, basic download</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ─── Credits ─── -->
+    <section id="credits">
+        <h2>🙏 Credits</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Tool</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>🐍 Python</td>
+                    <td>Programming language</td>
+                </tr>
+                <tr>
+                    <td>📦 requests</td>
+                    <td>HTTP library</td>
+                </tr>
+                <tr>
+                    <td>🧅 Tor Project</td>
+                    <td>Anonymous proxy network</td>
+                </tr>
+                <tr>
+                    <td>📸 Instagram</td>
+                    <td>Content platform</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  FOOTER                                                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<footer>
+    <p>📥 <strong>Happy Downloading!</strong> 🎬</p>
+    <p>Made with ❤️ by <a href="#">nolihaha</a> | Version 3.0 | MIT License</p>
+    <p style="margin-top: 10px; font-size: 0.85em;">Last updated: 2026-06-09</p>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  JAVASCRIPT                                                 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<script>
+    // Copy code to clipboard
+    function copyCode(btn) {
+        const codeBlock = btn.parentElement;
+        const code = codeBlock.querySelector('code');
+        const text = code.innerText;
+
+        navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = '✅ Copied!';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.textContent = '📋 Copy';
+                btn.classList.remove('copied');
+            }, 2000);
+        });
+    }
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('nav a, .toc a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

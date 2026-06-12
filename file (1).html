@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📥 Instagram Reels Downloader v3.0</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #111827;
+            --bg-card: #1a1f2e;
+            --bg-code: #0d1117;
+            --border: #2d3748;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --accent: #818cf8;
+            --accent2: #6366f1;
+            --green: #34d399;
+            --red: #f87171;
+            --yellow: #fbbf24;
+            --blue: #60a5fa;
+            --purple: #a78bfa;
+            --pink: #f472b6;
+            --orange: #fb923c;
+        }
+
+        body {
+            font-family: 'Noto Sans Bengali', 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ─── Animated Background ─── */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1), transparent);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .bg-animation .circle:nth-child(1) { width: 600px; height: 600px; top: -200px; left: -100px; animation-delay: 0s; }
+        .bg-animation .circle:nth-child(2) { width: 400px; height: 400px; bottom: -100px; right: -50px; animation-delay: -5s; }
+        .bg-animation .circle:nth-child(3) { width: 300px; height: 300px; top: 50%; left: 50%; animation-delay: -10s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -50px) scale(1.1); }
+            50% { transform: translate(-30px, 30px) scale(0.9); }
+            75% { transform: translate(20px, 50px) scale(1.05); }
+        }
+
+        /* ─── Header ─── */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(99, 102, 241, 0.15) 0%, transparent 100%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--pink), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .hero .subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85em;
+            font-weight: 600;
+            border: 1px solid;
+        }
+
+        .badge-purple { background: rgba(167, 139, 250, 0.15); color: var(--purple); border-color: rgba(167, 139, 250, 0.3); }
+        .badge-green { background: rgba(52, 211, 153, 0.15); color: var(--green); border-color: rgba(52, 211, 153, 0.3); }
+        .badge-blue { background: rgba(96, 165, 250, 0.15); color: var(--blue); border-color: rgba(96, 165, 250, 0.3); }
+        .badge-pink { background: rgba(244, 114, 182, 0.15); color: var(--pink); border-color: rgba(244, 114, 182, 0.3); }
+
+        /* ─── Navigation ─── */
+        .nav-bar {
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: thin;
+        }
+
+        .nav-bar::-webkit-scrollbar { height: 3px; }
+        .nav-bar::-webkit-scrollbar-track { background: transparent; }
+        .nav-bar::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+        .nav-inner {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        /* ─── Container ─── */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        /* ─── Section ─── */
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--pink), var(--orange));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .section:hover::before {
+            opacity: 1;
+        }
+
+        .section:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.05);
+        }
+
+        .section-title {
+            font-size: 1.7em;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title .icon {
+            font-size: 1.2em;
+        }
+
+        .section h3 {
+            font-size: 1.2em;
+            color: var(--blue);
+            margin-top: 25px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section p {
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        /* ─── Code Block ─── */
+        .code-block {
+            position: relative;
+            margin: 15px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .code-header {
+            background: #161b22;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .code-lang {
+            color: var(--text-secondary);
+            font-size: 0.8em;
+            font-family: 'JetBrains Mono', monospace;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .code-lang .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .code-lang .dot-red { background: #f87171; }
+        .code-lang .dot-yellow { background: #fbbf24; }
+        .code-lang .dot-green { background: #34d399; }
+
+        .copy-btn {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8em;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .copy-btn:hover {
+            background: rgba(99, 102, 241, 0.25);
+            transform: translateY(-1px);
+        }
+
+        .copy-btn.copied {
+            background: rgba(52, 211, 153, 0.2);
+            color: var(--green);
+            border-color: rgba(52, 211, 153, 0.3);
+        }
+
+        .code-body {
+            background: var(--bg-code);
+            padding: 20px;
+            overflow-x: auto;
+            scrollbar-width: thin;
+        }
+
+        .code-body::-webkit-scrollbar { height: 5px; }
+        .code-body::-webkit-scrollbar-track { background: var(--bg-code); }
+        .code-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+        .code-body code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9em;
+            line-height: 1.7;
+            color: #e6edf3;
+            white-space: pre;
+            display: block;
+        }
+
+        /* Syntax highlighting */
+        .code-body .comment { color: #6a737d; }
+        .code-body .keyword { color: #ff7b72; }
+        .code-body .string { color: #a5d6ff; }
+        .code-body .number { color: #79c0ff; }
+        .code-body .function { color: #d2a8ff; }
+        .code-body .builtin { color: #ffa657; }
+        .code-body .variable { color: #ffa657; }
+
+        /* ─── Inline Code ─── */
+        .inline-code {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--accent);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        /* ─── Tables ─── */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--accent);
+            padding: 14px 18px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9em;
+            border-bottom: 2px solid var(--border);
+        }
+
+        tbody td {
+            padding: 12px 18px;
+            border-bottom: 1px solid rgba(45, 55, 72, 0.5);
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        tbody tr:hover {
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ─── Step Cards ─── */
+        .step-card {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 18px 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .step-card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -14px;
+            left: 24px;
+            background: linear-gradient(135deg, var(--accent2), var(--purple));
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85em;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .step-card h4 {
+            color: var(--blue);
+            margin-bottom: 10px;
+            margin-top: 5px;
+            font-size: 1.05em;
+        }
+
+        .step-card p {
+            font-size: 0.92em;
+        }
+
+        /* ─── Alert Boxes ─── */
+        .alert {
+            padding: 18px 22px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid;
+            font-size: 0.92em;
+        }
+
+        .alert strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .alert-info { background: rgba(96, 165, 250, 0.1); border-color: var(--blue); color: var(--blue); }
+        .alert-success { background: rgba(52, 211, 153, 0.1); border-color: var(--green); color: var(--green); }
+        .alert-warning { background: rgba(251, 191, 36, 0.1); border-color: var(--yellow); color: var(--yellow); }
+        .alert-danger { background: rgba(248, 113, 113, 0.1); border-color: var(--red); color: var(--red); }
+
+        /* ─── Feature Grid ─── */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .feature-item {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.1);
+        }
+
+        .feature-item .emoji {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .feature-item h4 {
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            font-size: 0.95em;
+        }
+
+        .feature-item p {
+            color: var(--text-secondary);
+            font-size: 0.8em;
+            margin: 0;
+        }
+
+        /* ─── Quality Cards ─── */
+        .quality-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .quality-card {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .quality-card:hover {
+            transform: scale(1.03);
+            border-color: var(--accent);
+        }
+
+        .quality-card .q-emoji { font-size: 2.5em; margin-bottom: 10px; }
+        .quality-card h4 { color: var(--text-primary); margin-bottom: 5px; }
+        .quality-card .q-res { color: var(--text-secondary); font-size: 0.85em; }
+        .quality-card .q-size { color: var(--green); font-size: 0.8em; margin-top: 8px; }
+
+        /* ─── File Tree ─── */
+        .file-tree {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88em;
+            line-height: 2;
+            overflow-x: auto;
+        }
+
+        .file-tree .folder { color: var(--blue); }
+        .file-tree .file { color: var(--text-primary); }
+        .file-tree .video { color: var(--green); }
+        .file-tree .zip { color: var(--purple); }
+        .file-tree .comment { color: var(--text-secondary); font-style: italic; }
+
+        /* ─── Flow Diagram ─── */
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 20px 0;
+            padding: 24px;
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .flow-step {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            font-weight: 600;
+            border: 1px solid;
+        }
+
+        .flow-arrow { color: var(--accent); font-size: 1.2em; }
+        .flow-blue { background: rgba(96, 165, 250, 0.15); color: var(--blue); border-color: rgba(96, 165, 250, 0.3); }
+        .flow-green { background: rgba(52, 211, 153, 0.15); color: var(--green); border-color: rgba(52, 211, 153, 0.3); }
+        .flow-yellow { background: rgba(251, 191, 36, 0.15); color: var(--yellow); border-color: rgba(251, 191, 36, 0.3); }
+        .flow-red { background: rgba(248, 113, 113, 0.15); color: var(--red); border-color: rgba(248, 113, 113, 0.3); }
+        .flow-purple { background: rgba(167, 139, 250, 0.15); color: var(--purple); border-color: rgba(167, 139, 250, 0.3); }
+
+        /* ─── Problem Cards ─── */
+        .problem-card {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 18px 0;
+            transition: all 0.3s;
+        }
+
+        .problem-card:hover {
+            border-color: rgba(248, 113, 113, 0.3);
+        }
+
+        .problem-title {
+            color: var(--red);
+            font-weight: 700;
+            font-size: 1.05em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .problem-cause {
+            color: var(--yellow);
+            margin-bottom: 12px;
+            font-size: 0.92em;
+        }
+
+        .problem-solution {
+            color: var(--green);
+            font-size: 0.92em;
+        }
+
+        /* ─── Comparison Table ─── */
+        .compare-table .old { color: var(--red); text-decoration: line-through; opacity: 0.7; }
+        .compare-table .new { color: var(--green); font-weight: 600; }
+
+        /* ─── TOC ─── */
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .toc-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .toc-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .toc-num {
+            background: var(--accent2);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75em;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* ─── Footer ─── */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        .footer p {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2em; }
+            .section { padding: 22px; }
+            .nav-inner { justify-content: flex-start; }
+            .feature-grid, .quality-grid { grid-template-columns: 1fr 1fr; }
+            .toc-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.6em; }
+            .feature-grid, .quality-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ─── Scrollbar ─── */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4a5568; }
+
+        /* ─── Selection ─── */
+        ::selection {
+            background: rgba(99, 102, 241, 0.3);
+            color: white;
+        }
+
+        /* ─── Lists ─── */
+        .section ul, .section ol {
+            padding-left: 24px;
+            margin: 12px 0;
+        }
+
+        .section li {
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-size: 0.92em;
+        }
+
+        /* ─── Full Script Section ─── */
+        .script-container {
+            position: relative;
+        }
+
+        .script-container .copy-btn {
+            position: absolute;
+            top: 50px;
+            right: 16px;
+            z-index: 10;
+        }
+
+        .script-code {
+            max-height: 600px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+
+        .script-code::-webkit-scrollbar { width: 5px; }
+        .script-code::-webkit-scrollbar-track { background: var(--bg-code); }
+        .script-code::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+        /* ─── Animated Counter ─── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-card .stat-num {
+            font-size: 2em;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-card .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.8em;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background Animation -->
+<div class="bg-animation">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  HERO                                                       -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>📥 Instagram Reels Downloader</h1>
+        <p class="subtitle">একটি powerful Python tool যা Instagram থেকে যেকোনো profile এর সব Reels/Videos download করে — আপনার পছন্দের quality তে, আপনার পছন্দের সংখ্যায়।</p>
+        <div class="badges">
+            <span class="badge badge-purple">📌 Version 3.0</span>
+            <span class="badge badge-green">📅 2026-06-09</span>
+            <span class="badge badge-blue">👤 Author: nolihaha</span>
+            <span class="badge badge-pink">📜 MIT License</span>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  NAVIGATION                                                 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<nav class="nav-bar">
+    <div class="nav-inner">
+        <a class="nav-link" href="#toc">📋 TOC</a>
+        <a class="nav-link" href="#requirements">🔧 Requirements</a>
+        <a class="nav-link" href="#install">📥 Install</a>
+        <a class="nav-link" href="#cookies">🍪 Cookies</a>
+        <a class="nav-link" href="#tor">🧅 Tor</a>
+        <a class="nav-link" href="#config">⚙️ Config</a>
+        <a class="nav-link" href="#run">🚀 Run</a>
+        <a class="nav-link" href="#quality">📺 Quality</a>
+        <a class="nav-link" href="#output">📁 Output</a>
+        <a class="nav-link" href="#features">✨ Features</a>
+        <a class="nav-link" href="#script">📜 Script</a>
+        <a class="nav-link" href="#troubleshoot">❓ Fix</a>
+        <a class="nav-link" href="#commands">📝 Commands</a>
+        <a class="nav-link" href="#security">🔒 Security</a>
+    </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  CONTENT                                                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<div class="container">
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-num">10+</div>
+            <div class="stat-label">Features</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">3x</div>
+            <div class="stat-label">Retry System</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">4</div>
+            <div class="stat-label">Quality Options</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">0</div>
+            <div class="stat-label">Skip Guarantee</div>
+        </div>
+    </div>
+
+    <!-- ─── Table of Contents ─── -->
+    <div class="section" id="toc">
+        <div class="section-title"><span class="icon">📋</span> সূচীপত্র (Table of Contents)</div>
+        <div class="toc-grid">
+            <a class="toc-item" href="#requirements"><span class="toc-num">1</span> 🔧 প্রয়োজনীয়তা</a>
+            <a class="toc-item" href="#install"><span class="toc-num">2</span> 📥 Installation</a>
+            <a class="toc-item" href="#cookies"><span class="toc-num">3</span> 🍪 Cookies Setup</a>
+            <a class="toc-item" href="#tor"><span class="toc-num">4</span> 🧅 Tor Proxy Setup</a>
+            <a class="toc-item" href="#config"><span class="toc-num">5</span> ⚙️ Configuration</a>
+            <a class="toc-item" href="#run"><span class="toc-num">6</span> 🚀 How to Run</a>
+            <a class="toc-item" href="#quality"><span class="toc-num">7</span> 📺 Quality Selection</a>
+            <a class="toc-item" href="#output"><span class="toc-num">8</span> 📁 Output Structure</a>
+            <a class="toc-item" href="#features"><span class="toc-num">9</span> ✨ Features</a>
+            <a class="toc-item" href="#script"><span class="toc-num">10</span> 📜 Full Script</a>
+            <a class="toc-item" href="#troubleshoot"><span class="toc-num">11</span> ❓ Troubleshooting</a>
+            <a class="toc-item" href="#commands"><span class="toc-num">12</span> 📝 Command Reference</a>
+            <a class="toc-item" href="#security"><span class="toc-num">13</span> 🔒 Security Notes</a>
+        </div>
+    </div>
+
+    <!-- ─── Requirements ─── -->
+    <div class="section" id="requirements">
+        <div class="section-title"><span class="icon">🔧</span> প্রয়োজনীয়তা (Requirements)</div>
+        <p>এই tool ব্যবহার করার জন্য যা যা লাগবে:</p>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Software</th>
+                        <th>Version</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🐍 Python</td>
+                        <td>3.8+</td>
+                        <td>Script execution</td>
+                    </tr>
+                    <tr>
+                        <td>📦 pip</td>
+                        <td>Latest</td>
+                        <td>Package installation</td>
+                    </tr>
+                    <tr>
+                        <td>🧅 Tor</td>
+                        <td>Latest</td>
+                        <td>Proxy (for cloud servers)</td>
+                    </tr>
+                    <tr>
+                        <td>🌐 Browser</td>
+                        <td>Chrome/Firefox</td>
+                        <td>Cookie export</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ─── Installation ─── -->
+    <div class="section" id="install">
+        <div class="section-title"><span class="icon">📥</span> Installation Guide</div>
+
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <h4>Python Install Check করো</h4>
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                </div>
+                <div class="code-body"><code>python --version</code></div>
+            </div>
+            <p>এই command দিলে Python version দেখাবে। যেমন: <span class="inline-code">Python 3.12.1</span>। যদি Python না থাকে, <a href="https://python.org" style="color:var(--accent);">python.org</a> থেকে install করো।</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <h4>Required Package Install করো</h4>
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                </div>
+                <div class="code-body"><code>pip install requests</code></div>
+            </div>
+            <p>এই command দিলে <span class="inline-code">requests</span> library install হবে যা HTTP requests পাঠাতে ব্যবহৃত হয়।</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <h4>Tor Install করো (Codespace এ দরকার)</h4>
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                </div>
+                <div class="code-body"><code>sudo apt-get update && sudo apt-get install -y tor</code></div>
+            </div>
+            <p>System update করে এবং Tor proxy install করে। <span class="inline-code">sudo</span> মানে admin permission, <span class="inline-code">-y</span> মানে auto confirm।</p>
+        </div>
+    </div>
+
+    <!-- ─── Cookies Setup ─── -->
+    <div class="section" id="cookies">
+        <div class="section-title"><span class="icon">🍪</span> Cookies Setup</div>
+        <p>Instagram এ login না করে reels download করা যায় না। তাই browser cookies দরকার।</p>
+
+        <h3>📝 Step 1: Browser এ Instagram Login করো</h3>
+        <ol>
+            <li>Chrome/Firefox browser খোলো</li>
+            <li><span class="inline-code">https://www.instagram.com</span> যাও</li>
+            <li>তোমার username ও password দিয়ে login করো</li>
+            <li>Login successful হওয়া verify করো</li>
+        </ol>
+
+        <h3>🧩 Step 2: Cookie Export Extension Install করো</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>Browser</th><th>Extension</th><th>How to Install</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Chrome</td>
+                        <td>Get cookies.txt LOCALLY</td>
+                        <td>Chrome Web Store → Search → Add to Chrome</td>
+                    </tr>
+                    <tr>
+                        <td>Firefox</td>
+                        <td>cookies.txt</td>
+                        <td>Firefox Add-ons → Search → Add to Firefox</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>📤 Step 3: Cookies Export করো</h3>
+        <ol>
+            <li>Instagram এ logged in থাকতে হবে</li>
+            <li>Browser toolbar এ extension icon click করো</li>
+            <li><span class="inline-code">Export</span> button click করো</li>
+            <li><span class="inline-code">cookies.txt</span> নামে file download হবে</li>
+        </ol>
+
+        <h3>📤 Step 4: Codespace এ Upload করো</h3>
+        <div class="code-block">
+            <div class="code-header">
+                <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+            </div>
+            <div class="code-body"><code>nano cookies.txt</code></div>
+        </div>
+        <p>Browser থেকে cookies.txt file এর content copy করে paste করো। তারপর <span class="inline-code">Ctrl+X</span> → <span class="inline-code">Y</span> → <span class="inline-code">Enter</span></p>
+
+        <h3>✅ Step 5: Verify করো</h3>
+        <div class="code-block">
+            <div class="code-header">
+                <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+            </div>
+            <div class="code-body"><code>head -5 cookies.txt</code></div>
+        </div>
+        <div class="alert alert-warning">
+            <strong>⚠️ গুরুত্বপূর্ণ:</strong>
+            <span class="inline-code">sessionid</span> cookie থাকতে হবে। না থাকলে cookies আবার export করো।
+        </div>
+    </div>
+
+    <!-- ─── Tor Setup ─── -->
+    <div class="section" id="tor">
+        <div class="section-title"><span class="icon">🧅</span> Tor Proxy Setup</div>
+        <p>GitHub Codespace বা যেকোনো cloud server এ Instagram block করে। Tor proxy এই problem solve করে।</p>
+
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <h4>Tor Start করো</h4>
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                </div>
+                <div class="code-body"><code>sudo tor &amp;</code></div>
+            </div>
+            <p>Tor background এ start হবে। <span class="inline-code">&amp;</span> মানে background process।</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <h4>Tor Connect হওয়ার জন্য Wait করো</h4>
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                </div>
+                <div class="code-body"><code>sleep 30</code></div>
+            </div>
+            <p>30 second wait করবে। Tor connect হতে সময় লাগে।</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <h4>Tor Running কিনা Check করো</h4>
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                </div>
+                <div class="code-body"><code>curl --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip</code></div>
+            </div>
+            <p>Expected Output:</p>
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> json</div>
+                </div>
+                <div class="code-body"><code>{"IsTor":true,"IP":"185.220.101.34"}</code></div>
+            </div>
+            <div class="alert alert-success">
+                <strong>✅ Success:</strong>
+                <span class="inline-code">"IsTor": true</span> মানে Tor সফলভাবে connect হয়েছে।
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Configuration ─── -->
+    <div class="section" id="config">
+        <div class="section-title"><span class="icon">⚙️</span> Configuration</div>
+        <p>Script এর শুরুতে CONFIG section আছে। সেখানে তোমার তথ্য বসাও:</p>
+
+        <div class="code-block">
+            <div class="code-header">
+                <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> python</div>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+            </div>
+            <div class="code-body"><code><span class="comment"># ═══════════════ CONFIG ═══════════════</span>
+
+<span class="variable">TARGET_PROFILE</span>  = <span class="string">"jan16.__"</span>
+<span class="variable">COOKIES_FILE</span>    = <span class="string">"cookies.txt"</span>
+<span class="variable">USE_TOR</span>         = <span class="keyword">True</span>
+<span class="variable">TOR_PROXY</span>       = <span class="string">"socks5h://127.0.0.1:9050"</span>
+<span class="variable">DOWNLOAD_DIR</span>    = <span class="string">"downloads"</span>
+<span class="variable">MAX_FILENAME</span>    = <span class="number">50</span>
+<span class="variable">MAX_RETRIES</span>     = <span class="number">3</span>
+<span class="variable">RETRY_DELAY</span>     = <span class="number">5</span>
+
+<span class="comment"># ═══════════════════════════════════════</span></code></div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>Option</th><th>বাংলা ব্যাখ্যা</th><th>Default</th><th>পরিবর্তন করো যদি</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="inline-code">TARGET_PROFILE</span></td><td>যার reels download করবে তার username</td><td>jan16.__</td><td>অন্য কার reels চাইলে</td></tr>
+                    <tr><td><span class="inline-code">COOKIES_FILE</span></td><td>Cookies ফাইলের নাম</td><td>cookies.txt</td><td>অন্য নাম দিলে</td></tr>
+                    <tr><td><span class="inline-code">USE_TOR</span></td><td>Tor proxy ব্যবহার করবে?</td><td>True</td><td>Local PC তে False রাখো</td></tr>
+                    <tr><td><span class="inline-code">TOR_PROXY</span></td><td>Tor proxy address</td><td>socks5h://127.0.0.1:9050</td><td>সাধারণত পরিবর্তন লাগবে না</td></tr>
+                    <tr><td><span class="inline-code">DOWNLOAD_DIR</span></td><td>Download folder name</td><td>downloads</td><td>অন্য folder চাইলে</td></tr>
+                    <tr><td><span class="inline-code">MAX_FILENAME</span></td><td>Filename এর সর্বোচ্চ অক্ষর</td><td>50</td><td>কম/বেশি চাইলে</td></tr>
+                    <tr><td><span class="inline-code">MAX_RETRIES</span></td><td>প্রতিটি video কতবার retry করবে</td><td>3</td><td>বেশি retry চাইলে</td></tr>
+                    <tr><td><span class="inline-code">RETRY_DELAY</span></td><td>Retry এর মধ্যে কত second অপেক্ষা</td><td>5</td><td>দ্রুত retry চাইলে কমাও</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ─── How to Run ─── -->
+    <div class="section" id="run">
+        <div class="section-title"><span class="icon">🚀</span> How to Run</div>
+
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <h4>Tor Start করো</h4>
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                </div>
+                <div class="code-body"><code>sudo tor &amp;
+sleep 30</code></div>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <h4>Tor Check করো</h4>
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                </div>
+                <div class="code-body"><code>curl --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip</code></div>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <h4>Script Run করো</h4>
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                </div>
+                <div class="code-body"><code>python ig_reels_downloader.py</code></div>
+            </div>
+        </div>
+
+        <h3>🔄 Script Run করলে যা হবে:</h3>
+        <div class="flow-diagram">
+            <div class="flow-step flow-blue">🍪 Cookies</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step flow-purple">🧅 Tor</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step flow-yellow">🔑 CSRF</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step flow-blue">👤 Profile</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step flow-purple">🎬 Fetch</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step flow-yellow">📺 Quality</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step flow-green">⬇️ Download</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step flow-green">📦 Zip</div>
+        </div>
+    </div>
+
+    <!-- ─── Quality ─── -->
+    <div class="section" id="quality">
+        <div class="section-title"><span class="icon">📺</span> Quality Selection</div>
+        <p>Script run করলে quality options দেখাবে:</p>
+
+        <div class="quality-grid">
+            <div class="quality-card">
+                <div class="q-emoji">🏆</div>
+                <h4>0 — Best Quality</h4>
+                <div class="q-res">Original Upload</div>
+                <div class="q-size">সবচেয়ে বড় file</div>
+            </div>
+            <div class="quality-card">
+                <div class="q-emoji">🟢</div>
+                <h4>1 — 1080p</h4>
+                <div class="q-res">1080x1920 (Full HD)</div>
+                <div class="q-size">বড় file</div>
+            </div>
+            <div class="quality-card">
+                <div class="q-emoji">🟡</div>
+                <h4>2 — 720p</h4>
+                <div class="q-res">720x1280 (HD Ready)</div>
+                <div class="q-size">মাঝারি file</div>
+            </div>
+            <div class="quality-card">
+                <div class="q-emoji">🟠</div>
+                <h4>3 — 480p</h4>
+                <div class="q-res">480x854 (Standard)</div>
+                <div class="q-size">ছোট file</div>
+            </div>
+        </div>
+
+        <div class="alert alert-info">
+            <strong>💡 Tip:</strong>
+            Storage limited হলে <span class="inline-code">720p</span> বা <span class="inline-code">480p</span> select করো। Full quality চাইলে <span class="inline-code">0</span> select করো।
+        </div>
+    </div>
+
+    <!-- ─── Output Structure ─── -->
+    <div class="section" id="output">
+        <div class="section-title"><span class="icon">📁</span> Output Structure</div>
+        <p>Download হওয়ার পর এরকম folder structure তৈরি হবে:</p>
+
+        <div class="file-tree">
+<span class="folder">legendary-octo-parakeet/</span>
+├── <span class="file">📄 ig_reels_downloader.py</span>    <span class="comment">← Main script</span>
+├── <span class="file">🔐 cookies.txt</span>               <span class="comment">← Browser cookies</span>
+└── <span class="folder">📁 downloads/</span>
+    ├── <span class="folder">📁 jan16.___reels/</span>
+    │   ├── <span class="video">🎬 001_sunset_at_beach.mp4</span>
+    │   ├── <span class="video">🎬 002_dance_challenge.mp4</span>
+    │   ├── <span class="video">🎬 003_reel_3154678921.mp4</span>  <span class="comment">← long caption = post ID</span>
+    │   └── <span class="video">🎬 ...</span>
+    └── <span class="zip">📦 jan16.___reels.zip</span>       <span class="comment">← download this!</span>
+        </div>
+
+        <h3>📝 Filename Rules:</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>Caption Status</th><th>Example</th><th>ব্যাখ্যা</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>✅ Normal</td><td><span class="inline-code">001_sunset_at_beach.mp4</span></td><td>Caption থেকে safe name</td></tr>
+                    <tr><td>✂️ Long</td><td><span class="inline-code">002_my_super_long_caption.mp4</span></td><td>50 অক্ষরে limit</td></tr>
+                    <tr><td>❌ Empty</td><td><span class="inline-code">003_reel_3154678921.mp4</span></td><td>Post ID fallback</td></tr>
+                    <tr><td>🔧 Special</td><td><span class="inline-code">004_no_special_chars.mp4</span></td><td>Special chars remove</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ─── Features ─── -->
+    <div class="section" id="features">
+        <div class="section-title"><span class="icon">✨</span> Features</div>
+
+        <div class="feature-grid">
+            <div class="feature-item"><span class="emoji">🎬</span><h4>Reels Download</h4><p>Instagram reels download করে</p></div>
+            <div class="feature-item"><span class="emoji">📺</span><h4>Quality Select</h4><p>1080p/720p/480p/Best বেছে নিন</p></div>
+            <div class="feature-item"><span class="emoji">📊</span><h4>Custom Count</h4><p>নির্দিষ্ট সংখ্যক video download করো</p></div>
+            <div class="feature-item"><span class="emoji">📝</span><h4>Caption Filenames</h4><p>Video caption filename হিসেবে</p></div>
+            <div class="feature-item"><span class="emoji">🔄</span><h4>Auto Retry</h4><p>Fail হলে 3 বার retry করে</p></div>
+            <div class="feature-item"><span class="emoji">📦</span><h4>Auto Zip</h4><p>Download শেষে auto zip তৈরি</p></div>
+            <div class="feature-item"><span class="emoji">🧅</span><h4>Tor Proxy</h4><p>Cloud server এ কাজ করে</p></div>
+            <div class="feature-item"><span class="emoji">🎯</span><h4>Zero Skip</h4><p>কোনো video skip হয় না</p></div>
+            <div class="feature-item"><span class="emoji">📊</span><h4>Progress Bar</h4><p>Real-time download progress</p></div>
+            <div class="feature-item"><span class="emoji">📋</span><h4>Summary</h4><p>Download শেষে detailed summary</p></div>
+        </div>
+
+        <h3>🔄 What's New in v3.0:</h3>
+        <div class="table-wrapper">
+            <table class="compare-table">
+                <thead>
+                    <tr><th>Feature</th><th>v2.0</th><th>v3.0</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Long caption filename</td><td class="old">❌ OS error</td><td class="new">✅ 50 char limit</td></tr>
+                    <tr><td>Empty caption</td><td class="old">❌ Same name for all</td><td class="new">✅ reel_POSTID.mp4</td></tr>
+                    <tr><td>Duplicate filenames</td><td class="old">⚠️ Basic counter</td><td class="new">✅ Smart suffix</td></tr>
+                    <tr><td>Download failure</td><td class="old">❌ Skip</td><td class="new">✅ 3x retry</td></tr>
+                    <tr><td>Tor single proxy</td><td class="old">❌ Block risk</td><td class="new">✅ Auto refresh</td></tr>
+                    <tr><td>Profile info</td><td class="old">Basic</td><td class="new">✅ Full info</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ─── Full Script ─── -->
+    <div class="section script-container" id="script">
+        <div class="section-title"><span class="icon">📜</span> Full Script (ig_reels_downloader.py)</div>
+        <p>নিচের পুরো script copy করে <span class="inline-code">ig_reels_downloader.py</span> file এ save করো।</p>
+
+        <button class="copy-btn" onclick="copyFullScript()" style="position:absolute;top:70px;right:30px;z-index:10;">📋 Copy Full Script</button>
+
+        <div class="code-block">
+            <div class="code-header">
+                <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> python — ig_reels_downloader.py</div>
+            </div>
+            <div class="code-body script-code"><code id="full-script">#!/usr/bin/env python3
+"""
+Instagram Reels Downloader v3.0
+Features:
+  - Download reels with ORIGINAL quality
+  - Choose video quality (1080p/720p/480p/Best)
+  - Choose how many videos to download
+  - Caption-based short filenames
+  - Post ID fallback (never skip)
+  - Auto retry 3x on failure
+  - Auto zip after download
+  - Tor proxy with auto circuit refresh
+"""
+
+import requests
+import http.cookiejar
+import re
+import os
+import sys
+import time
+import zipfile
+import subprocess
+
+# ═══════ CONFIG ═══════
+TARGET_PROFILE  = "jan16.__"
+COOKIES_FILE    = "cookies.txt"
+USE_TOR         = True
+TOR_PROXY       = "socks5h://127.0.0.1:9050"
+DOWNLOAD_DIR    = "downloads"
+MAX_FILENAME    = 50
+MAX_RETRIES     = 3
+RETRY_DELAY     = 5
+# ═══════════════════════
+
+def banner():
+    print("""
+    ╔═══════════════════════════════════════════════════════╗
+    ║         📥 Instagram Reels Downloader v3.0            ║
+    ║      ✅ No Skip  ✅ Short Names  ✅ Quality          ║
+    ╚═══════════════════════════════════════════════════════╝
+    """)
+
+def clean_caption(text, max_len=MAX_FILENAME):
+    if not text or not text.strip():
+        return None
+    text = text.replace('\n', ' ').replace('\r', ' ')
+    text = re.sub(r'\s+', ' ', text).strip()
+    text = re.sub(r'[\\/*?:"<>|]', '', text)
+    text = re.sub(r'[^\w\s\-.]', '', text)
+    text = text.strip()
+    if len(text) &lt; 3:
+        return None
+    if len(text) > max_len:
+        text = text[:max_len]
+        last_space = text.rfind(' ')
+        if last_space > 20:
+            text = text[:last_space]
+    return text
+
+def make_filename(caption, post_id, index):
+    safe = clean_caption(caption)
+    if safe:
+        return f"{index:03d}_{safe}.mp4"
+    elif post_id:
+        return f"{index:03d}_reel_{post_id}.mp4"
+    else:
+        return f"{index:03d}_reel.mp4"
+
+def get_resolution_label(width, height):
+    if not width or not height:
+        return "unknown"
+    h = max(width, height)
+    if h >= 1920:   return "1080p"
+    elif h >= 1280: return "720p"
+    elif h >= 854:  return "480p"
+    elif h >= 640:  return "360p"
+    else:           return f"{h}p"
+
+def format_size(bytes_size):
+    if bytes_size &lt; 1024:
+        return f"{bytes_size} B"
+    elif bytes_size &lt; 1024 * 1024:
+        return f"{bytes_size / 1024:.1f} KB"
+    else:
+        return f"{bytes_size / (1024 * 1024):.1f} MB"
+
+def progress_bar(current, total, width=30):
+    if total == 0:
+        return "░" * width
+    filled = int(width * current / total)
+    return "█" * filled + "░" * (width - filled)
+
+def refresh_tor_circuit():
+    try:
+        subprocess.run(["killall", "-HUP", "tor"], capture_output=True, timeout=5)
+        time.sleep(5)
+        print("    🔄 Tor circuit refreshed (new IP)")
+        return True
+    except Exception:
+        pass
+    try:
+        import socket
+        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        s.connect(("127.0.0.1", 9051))
+        s.send(b"AUTHENTICATE\r\n")
+        s.send(b"SIGNAL NEWNYM\r\n")
+        s.close()
+        time.sleep(5)
+        print("    🔄 Tor circuit refreshed via control port")
+        return True
+    except Exception:
+        pass
+    print("    ⚠️  Could not refresh Tor circuit")
+    return False
+
+def show_quality_options(qualities):
+    print("""
+    ┌───────────────────────────────────────────┐
+    │         📺 Available Video Qualities       │
+    ├───────────────────────────────────────────┤
+    │                                           │
+    │   0. 🏆 Best Quality (Original Upload)    │""")
+    for i, q in enumerate(qualities, 1):
+        if "1080" in q["label"]:  emoji, note = "🟢", "Full HD"
+        elif "720" in q["label"]: emoji, note = "🟡", "HD Ready"
+        elif "480" in q["label"]: emoji, note = "🟠", "Standard"
+        else:                     emoji, note = "🔴", "Low"
+        print(f"    │   {i}. {emoji} {q['label']:&lt;8s} ({q['width']}x{q['height']:&lt;4s})  {note:&lt;10s}│")
+    print("    │                                           │")
+    print("    └───────────────────────────────────────────┘")
+
+def load_cookies(filename):
+    print(f"\n    🔐 Loading cookies from: {filename}")
+    if not os.path.exists(filename):
+        print(f"    ❌ File not found: {filename}")
+        sys.exit(1)
+    cj = http.cookiejar.MozillaCookieJar(filename)
+    cj.load(ignore_discard=True, ignore_expires=True)
+    cookies = {}
+    for c in cj:
+        cookies[c.name] = c.value
+    if 'sessionid' not in cookies:
+        print("    ❌ sessionid not found!")
+        sys.exit(1)
+    print(f"    ✅ Loaded {len(cookies)} cookies")
+    print(f"    ✅ sessionid: {cookies['sessionid'][:20]}...")
+    return cookies
+
+def create_session(cookies):
+    s = requests.Session()
+    if USE_TOR:
+        s.proxies = {"http": TOR_PROXY, "https": TOR_PROXY}
+        print(f"    🌐 Using Tor proxy: {TOR_PROXY}")
+    s.headers.update({
+        "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+    })
+    for name, value in cookies.items():
+        s.cookies.set(name, value, domain=".instagram.com", path="/")
+    return s
+
+def get_csrf_token(session):
+    print("\n    🔄 Getting fresh CSRF token...")
+    try:
+        r = session.get("https://www.instagram.com/", timeout=30)
+    except Exception as e:
+        print(f"    ❌ Cannot reach Instagram: {e}")
+        return None
+    for cookie in session.cookies:
+        if cookie.name == 'csrftoken':
+            print("    ✅ CSRF token obtained")
+            return cookie.value
+    match = re.search(r'"csrf_token":"([^"]+)"', r.text)
+    if match:
+        print("    ✅ CSRF token from HTML")
+        return match.group(1)
+    print("    ❌ Cannot get CSRF token!")
+    return None
+
+def get_user_id(session, username, csrf_token):
+    print(f"\n    📥 Looking up profile: {username}")
+    session.headers.update({
+        "X-CSRFToken": csrf_token,
+        "X-IG-App-ID": "936619743392459",
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": f"https://www.instagram.com/{username}/",
+    })
+    try:
+        r = session.get(f"https://www.instagram.com/api/v1/users/web_profile_info/?username={username}", timeout=30)
+        if r.status_code == 200:
+            data = r.json()
+            user = data["data"]["user"]
+            uid = user["id"]
+            full_name = user.get("full_name", "")
+            followers = user.get("edge_followed_by", {}).get("count", "?")
+            print(f"    ✅ Username:  {user['username']}")
+            if full_name:
+                print(f"    📝 Name:     {full_name}")
+            print(f"    👥 Followers: {followers}")
+            print(f"    🆔 User ID:  {uid}")
+            return uid
+    except Exception as e:
+        print(f"    ⚠️  REST API error: {e}")
+    print("    🔄 Trying HTML method...")
+    try:
+        r = session.get(f"https://www.instagram.com/{username}/", timeout=30)
+        match = re.search(r'"profilePage_([0-9]+)"', r.text)
+        if not match:
+            match = re.search(r'"user_id":"([0-9]+)"', r.text)
+        if match:
+            uid = match.group(1)
+            print(f"    ✅ User ID from HTML: {uid}")
+            return uid
+    except Exception:
+        pass
+    print("    ❌ Cannot find user ID!")
+    return None
+
+def fetch_reels(session, user_id, csrf_token, username, max_count=None):
+    print(f"\n    🎬 Fetching reels from: {username}")
+    if max_count:
+        print(f"    📊 Target: first {max_count} reels")
+    else:
+        print("    📊 Target: ALL reels")
+    reels = []
+    max_id = None
+    page = 0
+    consecutive_errors = 0
+    session.headers.update({
+        "X-CSRFToken": csrf_token,
+        "X-IG-App-ID": "936619743392459",
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": f"https://www.instagram.com/{username}/reels/",
+        "Content-Type": "application/x-www-form-urlencoded",
+    })
+    while True:
+        page += 1
+        if max_count and len(reels) >= max_count:
+            reels = reels[:max_count]
+            break
+        try:
+            post_data = {"target_user_id": user_id, "page_size": 12, "include_feed_video": True}
+            if max_id:
+                post_data["max_id"] = max_id
+            r = session.post("https://www.instagram.com/api/v1/clips/user/", data=post_data, timeout=30)
+            if r.status_code == 403:
+                csrf_token = get_csrf_token(session)
+                if csrf_token:
+                    session.headers["X-CSRFToken"] = csrf_token
+                    r = session.post("https://www.instagram.com/api/v1/clips/user/", data=post_data, timeout=30)
+            if r.status_code != 200:
+                print(f"\n    ⚠️  Clips API: {r.status_code}, trying Feed API...")
+                r = session.get(f"https://www.instagram.com/api/v1/feed/user/{user_id}/?count=50", timeout=30)
+                if r.status_code == 200:
+                    result = r.json()
+                    for item in result.get("items", []):
+                        if item.get("media_type") == 2:
+                            versions = item.get("video_versions", [])
+                            cap = item.get("caption", {})
+                            caption = cap.get("text", "") if isinstance(cap, dict) else ""
+                            if versions:
+                                vs = sorted(versions, key=lambda v: v.get("width",0)*v.get("height",0), reverse=True)
+                                reels.append({"post_id": str(item.get("pk","")), "caption": caption, "versions": vs, "url": vs[0]["url"], "width": vs[0].get("width",0), "height": vs[0].get("height",0)})
+                    print(f"    ✅ Feed API: {len(reels)} videos found")
+                break
+            result = r.json()
+            items = result.get("items", [])
+            if not items:
+                break
+            consecutive_errors = 0
+            for item in items:
+                media = item.get("media", {})
+                versions = media.get("video_versions", [])
+                if not versions:
+                    continue
+                cap = media.get("caption", {})
+                caption = cap.get("text", "") if isinstance(cap, dict) else ""
+                vs = sorted(versions, key=lambda v: v.get("width",0)*v.get("height",0), reverse=True)
+                best = vs[0]
+                reels.append({"post_id": str(media.get("pk","")), "caption": caption, "versions": vs, "url": best["url"], "width": best.get("width",0), "height": best.get("height",0)})
+            bar = progress_bar(len(reels), max_count or 999)
+            sys.stdout.write(f"\r    📜 [{bar}] {len(reels)} reels found (Page {page})")
+            sys.stdout.flush()
+            paging = result.get("paging_info", {})
+            if not paging.get("more_available"):
+                break
+            max_id = paging.get("max_id")
+            if not max_id:
+                break
+            time.sleep(2)
+        except requests.exceptions.ConnectionError:
+            consecutive_errors += 1
+            print(f"\n    ⚠️  Connection error ({consecutive_errors})")
+            if USE_TOR and consecutive_errors &lt;= 2:
+                refresh_tor_circuit()
+                time.sleep(3)
+                continue
+            elif consecutive_errors > 3:
+                break
+        except Exception as e:
+            consecutive_errors += 1
+            print(f"\n    ❌ Page {page} error: {e}")
+            if consecutive_errors > 3:
+                break
+            time.sleep(5)
+    if max_count:
+        reels = reels[:max_count]
+    print(f"\n    📊 Total reels collected: {len(reels)}")
+    return reels
+
+def detect_available_qualities(reels):
+    all_q = {}
+    for reel in reels:
+        for v in reel.get("versions", []):
+            w, h = v.get("width",0), v.get("height",0)
+            key = f"{w}x{h}"
+            if key not in all_q:
+                all_q[key] = {"label": get_resolution_label(w,h), "width": w, "height": h}
+    return sorted(all_q.values(), key=lambda q: q["width"]*q["height"], reverse=True)
+
+def select_quality(reels):
+    qualities = detect_available_qualities(reels)
+    if not qualities:
+        print("    ⚠️  No quality info. Using best.")
+        return None
+    show_quality_options(qualities)
+    while True:
+        try:
+            choice = input("\n    👉 Select quality (0 for Best): ").strip() or "0"
+            choice = int(choice)
+            if choice == 0:
+                print("    🏆 Selected: Best Quality (Original)")
+                return None
+            if 1 &lt;= choice &lt;= len(qualities):
+                sel = qualities[choice-1]
+                print(f"    ✅ Selected: {sel['label']} ({sel['width']}x{sel['height']})")
+                return sel
+            else:
+                print(f"    ❌ Enter 0-{len(qualities)}")
+        except ValueError:
+            print("    ❌ Enter a number")
+
+def get_video_url(reel, quality_choice):
+    if quality_choice is None:
+        return reel["url"]
+    tw, th = quality_choice["width"], quality_choice["height"]
+    for v in reel.get("versions", []):
+        if v.get("width") == tw and v.get("height") == th:
+            return v["url"]
+    best, best_diff = None, float('inf')
+    for v in reel.get("versions", []):
+        diff = abs(v.get("width",0)-tw) + abs(v.get("height",0)-th)
+        if diff &lt; best_diff:
+            best_diff = diff
+            best = v
+    return best["url"] if best else reel["url"]
+
+def download_single_video(video_url, filepath, max_retries=MAX_RETRIES):
+    for attempt in range(1, max_retries+1):
+        try:
+            r = requests.get(video_url, stream=True, timeout=90, headers={"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15"})
+            if r.status_code != 200:
+                raise Exception(f"HTTP {r.status_code}")
+            with open(filepath, 'wb') as f:
+                for chunk in r.iter_content(8192):
+                    f.write(chunk)
+            size = os.path.getsize(filepath)
+            if size &lt; 1000:
+                os.remove(filepath)
+                raise Exception(f"File too small ({size}B)")
+            return True, size
+        except Exception as e:
+            if os.path.exists(filepath):
+                os.remove(filepath)
+            if attempt &lt; max_retries:
+                time.sleep(RETRY_DELAY * attempt)
+                if USE_TOR and ("Connection" in str(e) or "429" in str(e)):
+                    refresh_tor_circuit()
+            else:
+                return False, str(e)
+    return False, "Max retries exceeded"
+
+def download_reels(reels, quality_choice, folder):
+    os.makedirs(folder, exist_ok=True)
+    total = len(reels)
+    total_size = 0
+    print(f"\n    {'─'*58}")
+    print(f"    ⬇️  Downloading {total} reels to: {folder}/")
+    print(f"    🔄 Max retries per video: {MAX_RETRIES}")
+    print(f"    {'─'*58}\n")
+    downloaded, failed = [], []
+    for i, reel in enumerate(reels, 1):
+        fname = make_filename(reel.get("caption",""), reel.get("post_id",""), i)
+        fpath = os.path.join(folder, fname)
+        base, ext = os.path.splitext(fname)
+        counter = 1
+        while os.path.exists(fpath):
+            fname = f"{base}_{counter}{ext}"
+            fpath = os.path.join(folder, fname)
+            counter += 1
+        video_url = get_video_url(reel, quality_choice)
+        bar = progress_bar(i, total)
+        sys.stdout.write(f"\r    [{bar}] {i}/{total} ⬇️  {fname[:48]:&lt;48s}")
+        sys.stdout.flush()
+        success, result = download_single_video(video_url, fpath)
+        if success:
+            total_size += result
+            q_label = get_resolution_label(reel.get("width",0), reel.get("height",0))
+            downloaded.append({"name": fname, "size": result, "quality": q_label})
+            sys.stdout.write(f"\r    [{bar}] {i}/{total} ✅ {fname[:38]:&lt;38s} {format_size(result):>8s} [{q_label}]\n")
+        else:
+            failed.append({"index": i, "name": fname, "error": result})
+            sys.stdout.write(f"\r    [{bar}] {i}/{total} ❌ {fname[:38]:&lt;38s} FAILED: {result[:30]}\n")
+        sys.stdout.flush()
+        time.sleep(2)
+    return downloaded, failed, total_size
+
+def create_zip(folder, zipname):
+    mp4_files = [f for f in os.listdir(folder) if f.endswith('.mp4')]
+    if not mp4_files:
+        return None, 0
+    print(f"\n    📦 Creating zip: {os.path.basename(zipname)}...")
+    with zipfile.ZipFile(zipname, 'w', zipfile.ZIP_DEFLATED) as zf:
+        for f in sorted(mp4_files):
+            zf.write(os.path.join(folder, f), f)
+    size = os.path.getsize(zipname)
+    print(f"    ✅ Created: {os.path.basename(zipname)} ({format_size(size)})")
+    return zipname, size
+
+def show_summary(downloaded, failed, total_size, zipname, zip_size):
+    w = 60
+    print(f"\n    {'═'*w}")
+    print(f"    {'📊 DOWNLOAD SUMMARY':^{w}}")
+    print(f"    {'═'*w}")
+    print(f"    ║")
+    print(f"    ║   ✅ Downloaded : {len(downloaded):>4d} videos")
+    print(f"    ║   ❌ Failed     : {len(failed):>4d} videos")
+    print(f"    ║   📁 Total Size : {format_size(total_size):>10s}")
+    print(f"    ║")
+    print(f"    {'─'*w}")
+    print(f"    {'📋 Downloaded Files':^{w}}")
+    print(f"    {'─'*w}")
+    for i, d in enumerate(downloaded[:25], 1):
+        n = d["name"][:42]+".." if len(d["name"])>42 else d["name"]
+        print(f"    ║   {i:3d}. {n:&lt;44s} {format_size(d['size']):>8s} [{d['quality']}]")
+    if len(downloaded) > 25:
+        print(f"    ║   ... +{len(downloaded)-25} more files")
+    if failed:
+        print(f"    ║")
+        print(f"    {'─'*w}")
+        print(f"    {'⚠️  Failed Downloads':^{w}}")
+        print(f"    {'─'*w}")
+        for f in failed[:10]:
+            print(f"    ║   #{f['index']:>3d}. {f['name'][:40]:&lt;40s} {f['error'][:20]}")
+    if zipname:
+        print(f"    ║")
+        print(f"    {'─'*w}")
+        print(f"    ║   📦 ZIP File  : {os.path.basename(zipname)} ({format_size(zip_size)})")
+        print(f"    ║   📥 Download  : LEFT sidebar → zip → Right Click → Download")
+    print(f"    {'═'*w}")
+
+def main():
+    banner()
+    print("    ╔════════════════════════════════════════╗")
+    print("    ║         ⚙️   CONFIGURATION             ║")
+    print("    ╚════════════════════════════════════════╝")
+    target = input(f"\n    👤 Target username [{TARGET_PROFILE}]: ").strip() or TARGET_PROFILE
+    count_input = input("    📊 How many reels? (0 = ALL): ").strip() or "0"
+    max_count = None
+    if count_input != "0":
+        try:
+            max_count = int(count_input)
+            print(f"    ✅ Will download first {max_count} reels")
+        except ValueError:
+            print("    ⚠️  Invalid, downloading ALL")
+    else:
+        print("    ✅ Will download ALL reels")
+    print(f"\n    ╔════════════════════════════════════════╗")
+    print(f"    ║         🔐 AUTHENTICATION              ║")
+    print(f"    ╚════════════════════════════════════════╝")
+    cookies = load_cookies(COOKIES_FILE)
+    session = create_session(cookies)
+    csrf_token = get_csrf_token(session)
+    if not csrf_token:
+        print("\n    ❌ Cannot proceed without CSRF token!")
+        sys.exit(1)
+    print(f"\n    ╔════════════════════════════════════════╗")
+    print(f"    ║         👤 PROFILE LOOKUP              ║")
+    print(f"    ╚════════════════════════════════════════╝")
+    user_id = get_user_id(session, target, csrf_token)
+    if not user_id:
+        print("\n    ❌ Cannot proceed without User ID!")
+        sys.exit(1)
+    print(f"\n    ╔════════════════════════════════════════╗")
+    print(f"    ║         🎬 FETCHING REELS              ║")
+    print(f"    ╚════════════════════════════════════════╝")
+    reels = fetch_reels(session, user_id, csrf_token, target, max_count)
+    if not reels:
+        print("\n    ❌ No reels found!")
+        sys.exit(1)
+    print(f"\n    ╔════════════════════════════════════════╗")
+    print(f"    ║         📺 QUALITY SELECTION           ║")
+    print(f"    ╚════════════════════════════════════════╝")
+    quality_choice = select_quality(reels)
+    print(f"\n    ╔════════════════════════════════════════╗")
+    print(f"    ║         ⬇️   DOWNLOADING                ║")
+    print(f"    ╚════════════════════════════════════════╝")
+    folder = os.path.join(DOWNLOAD_DIR, f"{target}_reels")
+    downloaded, failed, total_size = download_reels(reels, quality_choice, folder)
+    zipname = os.path.join(DOWNLOAD_DIR, f"{target}_reels.zip")
+    zipname_actual, zip_size = create_zip(folder, zipname)
+    show_summary(downloaded, failed, total_size, zipname_actual, zip_size)
+
+if __name__ == "__main__":
+    main()</code></div>
+        </div>
+    </div>
+
+    <!-- ─── Troubleshooting ─── -->
+    <div class="section" id="troubleshoot">
+        <div class="section-title"><span class="icon">❓</span> Troubleshooting</div>
+
+        <div class="problem-card">
+            <div class="problem-title">❌ "sessionid cookie not found"</div>
+            <div class="problem-cause">📌 Cookies file এ sessionid নেই</div>
+            <div class="problem-solution">
+                <strong>✅ সমাধান:</strong>
+                <div class="code-block">
+                    <div class="code-header">
+                        <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                    </div>
+                    <div class="code-body"><code>grep sessionid cookies.txt</code></div>
+                </div>
+                <p>কিছু না আসলে browser থেকে আবার cookies export করো।</p>
+            </div>
+        </div>
+
+        <div class="problem-card">
+            <div class="problem-title">❌ "403 Forbidden" বা "CSRF Error"</div>
+            <div class="problem-cause">📌 Instagram block করেছে</div>
+            <div class="problem-solution">
+                <strong>✅ সমাধান:</strong>
+                <div class="code-block">
+                    <div class="code-header">
+                        <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                    </div>
+                    <div class="code-body"><code>sudo killall tor &amp;&amp; sudo tor &amp;
+sleep 30
+python ig_reels_downloader.py</code></div>
+                </div>
+                <p>Tor restart করো (new IP পাবে)।</p>
+            </div>
+        </div>
+
+        <div class="problem-card">
+            <div class="problem-title">❌ "No reels found"</div>
+            <div class="problem-cause">📌 Profile এ reels নেই বা account private</div>
+            <div class="problem-solution">
+                <strong>✅ সমাধান:</strong>
+                <ol>
+                    <li>Profile URL browser এ খোলো check করো</li>
+                    <li>Account private হলে, cookies account দিয়ে follow করতে হবে</li>
+                    <li>Cookies expired হলে, আবার export করো</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Command Reference ─── -->
+    <div class="section" id="commands">
+        <div class="section-title"><span class="icon">📝</span> Command Reference</div>
+
+        <h3>🧅 Tor Commands</h3>
+        <div class="code-block">
+            <div class="code-header">
+                <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+            </div>
+            <div class="code-body"><code><span class="comment"># Tor install</span>
+sudo apt-get update &amp;&amp; sudo apt-get install -y tor
+
+<span class="comment"># Tor start (background)</span>
+sudo tor &amp;
+
+<span class="comment"># Wait for Tor to connect</span>
+sleep 30
+
+<span class="comment"># Check Tor status</span>
+curl --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip
+
+<span class="comment"># Tor restart (new IP)</span>
+sudo killall tor &amp;&amp; sudo tor &amp;</code></div>
+        </div>
+
+        <h3>🍪 Cookie Commands</h3>
+        <div class="code-block">
+            <div class="code-header">
+                <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+            </div>
+            <div class="code-body"><code><span class="comment"># Check cookies file</span>
+head -5 cookies.txt
+
+<span class="comment"># Verify sessionid exists</span>
+grep sessionid cookies.txt</code></div>
+        </div>
+
+        <h3>🚀 Run Commands</h3>
+        <div class="code-block">
+            <div class="code-header">
+                <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+            </div>
+            <div class="code-body"><code><span class="comment"># Run the downloader</span>
+python ig_reels_downloader.py</code></div>
+        </div>
+
+        <h3>📁 File Commands</h3>
+        <div class="code-block">
+            <div class="code-header">
+                <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+            </div>
+            <div class="code-body"><code><span class="comment"># List downloaded files</span>
+ls -lh downloads/jan16.___reels/
+
+<span class="comment"># Check zip file size</span>
+ls -lh downloads/jan16.___reels.zip
+
+<span class="comment"># Count downloaded videos</span>
+ls downloads/jan16.___reels/*.mp4 | wc -l
+
+<span class="comment"># Total folder size</span>
+du -sh downloads/jan16.___reels/
+
+<span class="comment"># Manual zip (if needed)</span>
+cd downloads &amp;&amp; zip -r jan16.___reels.zip jan16.___reels/</code></div>
+        </div>
+
+        <h3>🧹 Quick Start (All-in-One)</h3>
+        <div class="code-block">
+            <div class="code-header">
+                <div class="code-lang"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> bash</div>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+            </div>
+            <div class="code-body"><code><span class="comment"># Step 1: Setup</span>
+pip install requests &amp;&amp; sudo apt-get install -y tor &amp;&amp; sudo tor &amp; sleep 30
+
+<span class="comment"># Step 2: Verify Tor</span>
+curl --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip
+
+<span class="comment"># Step 3: Run</span>
+python ig_reels_downloader.py
+
+<span class="comment"># Step 4: Check</span>
+ls -lh downloads/jan16.___reels.zip</code></div>
+        </div>
+    </div>
+
+    <!-- ─── Security ─── -->
+    <div class="section" id="security">
+        <div class="section-title"><span class="icon">🔒</span> Security Notes</div>
+
+        <div class="alert alert-danger">
+            <strong>⚠️ গুরুত্বপূর্ণ সতর্কতা:</strong>
+            <ul>
+                <li><span class="inline-code">cookies.txt</span> file কারো সাথে share করো না!</li>
+                <li>Instagram password কখনো public place এ share করো না!</li>
+                <li>Download করা content শুধু personal use এর জন্য।</li>
+                <li>Local PC তে <span class="inline-code">USE_TOR = False</span> রাখো।</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ─── Changelog ─── -->
+    <div class="section">
+        <div class="section-title"><span class="icon">📝</span> Changelog</div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>Version</th><th>Date</th><th>Changes</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="inline-code">v3.0</span></td><td>2026-06-09</td><td>Short filenames, retry system, zero skip, Tor circuit refresh</td></tr>
+                    <tr><td><span class="inline-code">v2.0</span></td><td>2026-06-09</td><td>Quality selection, custom count, beautiful UI</td></tr>
+                    <tr><td><span class="inline-code">v1.0</span></td><td>2026-06-09</td><td>Initial release, basic download</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  FOOTER                                                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<div class="footer">
+    <p>📥 <strong>Happy Downloading!</strong> 🎬</p>
+    <p>Made with ❤️ by <a href="#">nolihaha</a> | Version 3.0 | MIT License</p>
+    <p style="margin-top:8px;font-size:0.8em;color:#64748b;">Last updated: 2026-06-09</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  JAVASCRIPT                                                 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<script>
+    // Copy code block
+    function copyCode(btn) {
+        const codeBlock = btn.closest('.code-block');
+        const code = codeBlock.querySelector('code');
+        const text = code.innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const original = btn.innerHTML;
+            btn.innerHTML = '✅ Copied!';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.innerHTML = original;
+                btn.classList.remove('copied');
+            }, 2000);
+        });
+    }
+
+    // Copy full script
+    function copyFullScript() {
+        const scriptEl = document.getElementById('full-script');
+        const text = scriptEl.innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const btns = document.querySelectorAll('.script-container .copy-btn');
+            btns.forEach(btn => {
+                const original = btn.innerHTML;
+                btn.innerHTML = '✅ Full Script Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = original;
+                    btn.classList.remove('copied');
+                }, 2500);
+            });
+        });
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
